@@ -1,6 +1,13 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-neon-blue: #00d4ff;
+  --color-neon-purple: #a855f7;
+  --color-neon-pink: #ec4899;
+  --color-background-dark: #0a0a0f;
+  --color-background-darker: #050508;
+  --color-surface-dark: #151520;
+}
 
 :root {
   --neon-blue: #00d4ff;
@@ -15,69 +22,64 @@
   --text-muted: #71717a;
 }
 
-@layer base {
-  * {
-    border-color: rgb(40 40 40);
-  }
-  
-  body {
-    background-color: #0a0a0f;
-    color: white;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
+* {
+  border-color: rgb(40 40 40);
 }
 
-@layer utilities {
-  .glass {
-    background-color: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  
-  .glass-dark {
-    background-color: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-  }
-  
-  .neon-text {
-    color: transparent;
-    background-clip: text;
-    background-image: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
-  }
-  
-  .neon-border {
-    border: 1px solid transparent;
-    background-image: linear-gradient(var(--background-dark), var(--background-dark)), 
-                      linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
-    background-origin: border-box;
-    background-clip: padding-box, border-box;
-  }
-  
-  .neon-glow {
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.3), 
-                0 0 40px rgba(0, 212, 255, 0.2);
-  }
-  
-  .gradient-radial {
-    background: radial-gradient(ellipse at center, var(--surface-dark) 0%, var(--background-darker) 100%);
-  }
-  
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
+body {
+  background-color: #0a0a0f;
+  color: white;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-/* Custom scrollbar for main content */
+html {
+  scroll-behavior: smooth;
+}
+
+.glass {
+  background-color: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-dark {
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.neon-text {
+  color: transparent;
+  background-clip: text;
+  background-image: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+}
+
+.neon-border {
+  border: 1px solid transparent;
+  background-image: linear-gradient(var(--background-dark), var(--background-dark)), 
+                    linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.neon-glow {
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.3), 
+              0 0 40px rgba(0, 212, 255, 0.2);
+}
+
+.gradient-radial {
+  background: radial-gradient(ellipse at center, var(--surface-dark) 0%, var(--background-darker) 100%);
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
 }
@@ -95,7 +97,6 @@
   background: rgba(255, 255, 255, 0.2);
 }
 
-/* Animation classes */
 .animate-fade-in {
   animation: fadeIn 0.3s ease-out forwards;
 }
@@ -141,7 +142,6 @@
   50% { box-shadow: 0 0 30px rgba(168, 85, 247, 0.6), 0 0 60px rgba(0, 212, 255, 0.4); }
 }
 
-/* Focus states */
 input:focus-visible,
 button:focus-visible,
 a:focus-visible {
@@ -149,7 +149,6 @@ a:focus-visible {
   box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.5), 0 0 0 4px #0a0a0f;
 }
 
-/* Hide scrollbar for horizontal scroll */
 .hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -159,7 +158,6 @@ a:focus-visible {
   display: none;
 }
 
-/* Audio player progress bar */
 input[type="range"] {
   -webkit-appearance: none;
   background: transparent;
