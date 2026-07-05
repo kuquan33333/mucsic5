@@ -1,11 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { BottomNav } from '@/components/layout/BottomNav'
 import { PlayerBar } from '@/components/player/PlayerBar'
-import { useAuthStore, useUIStore } from '@/store'
+import { useAuthStore } from '@/store'
 import { createClient } from '@/lib/supabase/client'
 
 export default function MainLayout({
@@ -13,11 +12,8 @@ export default function MainLayout({
 }: {
   children: React.ReactNode
 }) {
-  const router = useRouter()
-  const { user, isGuest, setUser, setIsLoading, setIsGuest } = useAuthStore()
-  const { isSidebarCollapsed } = useUIStore()
+  const { setUser, setIsLoading } = useAuthStore()
   const supabase = createClient()
-  const [isReady, setIsReady] = useState(false)
 
   useEffect(() => {
     const checkUser = async () => {
@@ -39,49 +35,28 @@ export default function MainLayout({
         console.error('Auth error:', error)
       } finally {
         setIsLoading(false)
-        setIsReady(true)
       }
     }
 
     checkUser()
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
-      if (session?.user) {
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('id', session.user.id)
-          .single()
-        
-        if (profile) {
-          setUser(profile as any)
-        }
-      } else if (!isGuest) {
-        setUser(null)
-      }
-    })
-
-    return () => subscription.unsubscribe()
-  }, [isGuest, setUser, setIsLoading, supabase])
+  }, [setUser, setIsLoading, supabase])
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white">
-      {/* Sidebar - Desktop */}
-      <Sidebar />
+    <div className="min-h-screen bg-[#0a0a0f]">
+      {/* Desktop Sidebar */}
+      <div className="hidden lg:block">
+        <Sidebar />
+      </div>
       
-      {/* Main content */}
-      <main
-        className={`min-h-screen transition-all duration-300 ${
-          isSidebarCollapsed ? 'lg:ml-20' : 'lg:ml-64'
-        } pb-28 lg:pb-6`}
-      >
-        <div className="p-4 lg:p-6">
-          {children}
-        </div>
+      {/* Main Content */}
+      <main className="min-h-screen lg:ml-64 pb-20 lg:pb-24">
+        {children}
       </main>
       
-      {/* Bottom Navigation - Mobile */}
-      <BottomNav />
+      {/* Mobile Bottom Navigation */}
+      <div className="lg:hidden">
+        <BottomNav />
+      </div>
       
       {/* Player Bar */}
       <PlayerBar />
